@@ -1,74 +1,74 @@
 {
   "AAPL": {
-    "trailingPE": 38.624725,
+    "trailingPE": 39.059685,
     "forwardPE": 32.806095,
     "shortName": "Apple Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "AMD": {
     "trailingPE": 104.79274,
-    "forwardPE": 27.854324,
+    "forwardPE": 27.804913,
     "shortName": "Advanced Micro Devices, Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "AMZN": {
     "trailingPE": 20.919968,
     "forwardPE": 23.684616,
     "shortName": "Amazon.com, Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "ASML": {
     "trailingPE": 33.666832,
-    "forwardPE": 21.581,
+    "forwardPE": 21.373672,
     "shortName": "ASML Holding N.V. - New York Re",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "GLD": {
     "trailingPE": null,
     "forwardPE": null,
     "shortName": "SPDR Gold Shares",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "GOOGL": {
-    "trailingPE": 15.130186,
-    "forwardPE": 18.933367,
+    "trailingPE": 15.232898,
+    "forwardPE": 19.069277,
     "shortName": "Alphabet Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "META": {
-    "trailingPE": 21.409418,
-    "forwardPE": 17.58955,
+    "trailingPE": 20.70307,
+    "forwardPE": 17.647516,
     "shortName": "Meta Platforms, Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "MSFT": {
     "trailingPE": 24.379436,
-    "forwardPE": 19.299067,
+    "forwardPE": 19.27991,
     "shortName": "Microsoft Corporation",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "MU": {
-    "trailingPE": 10.239472,
+    "trailingPE": 9.679512,
     "forwardPE": 3.7329512,
     "shortName": "Micron Technology, Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "NU": {
-    "trailingPE": 15.2,
+    "trailingPE": 15.589744,
     "forwardPE": 11.379801,
     "shortName": "Nu Holdings Ltd.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "NVDA": {
-    "trailingPE": 16.172932,
+    "trailingPE": 16.295456,
     "forwardPE": 9.067598,
     "shortName": "NVIDIA Corporation",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   },
   "TSLA": {
     "trailingPE": 466.76923,
-    "forwardPE": 196.30463,
+    "forwardPE": 196.7192,
     "shortName": "Tesla, Inc.",
-    "actualizado": "2026-12-03"
+    "actualizado": "2026-12-04"
   }
 }
