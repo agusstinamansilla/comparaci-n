@@ -1,18 +1,18 @@
 {
   "AAPL": {
-    "trailingPE": 36.48998,
+    "trailingPE": 37.025986,
     "forwardPE": 30.992325,
     "shortName": "Apple Inc.",
     "actualizado": "2026-12-16"
   },
   "AMD": {
     "trailingPE": 88.844025,
-    "forwardPE": 23.61618,
+    "forwardPE": 23.570007,
     "shortName": "Advanced Micro Devices, Inc.",
     "actualizado": "2026-12-16"
   },
   "AMZN": {
-    "trailingPE": 19.957836,
+    "trailingPE": 20.280518,
     "forwardPE": 22.94959,
     "shortName": "Amazon.com, Inc.",
     "actualizado": "2026-12-16"
@@ -43,12 +43,12 @@
   },
   "MSFT": {
     "trailingPE": 22.039665,
-    "forwardPE": 17.429558,
+    "forwardPE": 17.446877,
     "shortName": "Microsoft Corporation",
     "actualizado": "2026-12-16"
   },
   "MU": {
-    "trailingPE": 9.999462,
+    "trailingPE": 9.951265,
     "forwardPE": 3.647576,
     "shortName": "Micron Technology, Inc.",
     "actualizado": "2026-12-16"
@@ -60,7 +60,7 @@
     "actualizado": "2026-12-16"
   },
   "NVDA": {
-    "trailingPE": 12.805585,
+    "trailingPE": 13.27617,
     "forwardPE": 7.1722364,
     "shortName": "NVIDIA Corporation",
     "actualizado": "2026-12-16"
