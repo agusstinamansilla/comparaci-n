@@ -74,6 +74,12 @@ Si una fuente falla, las demás se actualizan igual y el informe dice cuál fall
 
 Desde ⚙️ Administrar → **Agregar desde Yahoo Finance** escribís tickers (ej. `KO, PEP, AAPL.BA`), se bajan con toda su historia y quedan marcados para actualizarse solos.
 
+## Variaciones (como en Yahoo)
+
+Tabla de varias empresas con la variación a 1 d, 5 d, 1 m, 6 m, ACU, 1 a, 5 a y Todos, más precio, cierre
+anterior, volumen y próximo balance. Se pide a Yahoo al abrir (se renueva cada 15 minutos) y, si no responde,
+usa `data/tecnico/`. Acepta cualquier ticker de Yahoo; **Guardar lista** la deja en `data/lista_variaciones.json`.
+
 ## Valuación y tendencia (acciones)
 
 Pestaña aparte para acciones y ETFs de Yahoo. Elegís varias (o un atajo) y se arma un cuadro con:

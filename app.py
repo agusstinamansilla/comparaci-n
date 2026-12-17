@@ -18,6 +18,7 @@ from motor import calculo as calc
 from motor import catalogo as cat
 from motor import tecnico as tec
 from motor import valuacion as val
+from motor import variaciones as var
 from plotly.subplots import make_subplots
 from motor.actualizador import actualizar, alta_desde_fuente
 from motor.almacen import crear_almacen, indice_a_texto
@@ -129,12 +130,8 @@ def metricas(nombre: str, indice: pd.Series, bench: pd.Series | None, rf: float)
 
 
 def refrescar() -> None:
-    version_actual.clear()
-    datos_tecnicos.clear()
-    meta_valuacion.clear()
-    calendario_on.clear()
-    indice_instrumentos.clear()
-    serie_total.clear()
+    # Se limpia todo junto: la barra lateral la llama antes de que existan las funciones de más abajo
+    st.cache_data.clear()
 
 
 VERSION = version_actual()
@@ -787,6 +784,111 @@ def pestania_tecnica() -> None:
 
 
 
+@st.cache_data(ttl=900, show_spinner="Trayendo datos de Yahoo…")
+def variaciones_yahoo(tickers: tuple[str, ...]) -> tuple[dict, str]:
+    """Una fila por ticker y la hora del pedido. Si Yahoo falla del todo lanza error (y no se cachea)."""
+    filas = {t: var.calcular(df) for t, df in var.bajar_historias(list(tickers)).items()}
+    return filas, f"{pd.Timestamp.now(tz='America/Argentina/Buenos_Aires'):%d/%m/%Y %H:%M}"
+
+
+@st.cache_data(ttl=43200, show_spinner="Buscando fechas de balance…")
+def balances_yahoo(tickers: tuple[str, ...]) -> dict:
+    return var.proximos_balances(list(tickers))
+
+
+def _color_variacion(v) -> str:
+    if v is None or pd.isna(v) or round(v, 2) == 0:
+        return ""
+    return f"color: {VERDE if v > 0 else ROJO}; font-weight: 600"
+
+
+@st.fragment
+def pestania_variaciones() -> None:
+    # ticker de Yahoo -> id del catálogo (para el nombre y para los datos guardados)
+    catalogo = {i["fuente"]["ticker"]: i["id"] for i in INDICE if val.aplica(i)}
+    if "sel_var" not in st.session_state:
+        st.session_state["sel_var"] = var.leer_lista(ALM, VERSION) or list(catalogo)
+    c1, c2, c3 = st.columns([6, 1.2, 1.2], vertical_alignment="bottom")
+    elegidos = c1.multiselect(
+        "Empresas y ETFs", list(dict.fromkeys([*catalogo, *st.session_state["sel_var"]])), key="sel_var",
+        format_func=lambda t: etiqueta(catalogo[t]) if t in catalogo else t, accept_new_options=True,
+        placeholder="Elegí o escribí un ticker de Yahoo y Enter",
+        help="Podés escribir cualquier ticker de Yahoo aunque no esté cargado en el comparador (ej. JPM, KO, GGAL.BA).",
+    )
+    tickers = list(dict.fromkeys(t.strip().upper() for t in elegidos if t.strip()))
+    if c2.button("🔄 Actualizar", key="act_var", width="stretch", help="Vuelve a pedir los datos a Yahoo ahora."):
+        variaciones_yahoo.clear()
+    if c3.button("💾 Guardar lista", key="guardar_var", width="stretch", disabled=not tickers,
+                 help="La próxima vez que entres aparecen estas mismas."):
+        try:
+            ALM.guardar({var.LISTA: var.lista_a_texto(tickers)}, [], "Datos: lista de variaciones")
+            st.toast("Lista guardada.")
+        except Exception as e:  # noqa: BLE001
+            st.error(f"No se pudo guardar la lista: {e}")
+    if not tickers:
+        st.caption("Elegí al menos una.")
+        return
+
+    try:
+        datos, hora = variaciones_yahoo(tuple(sorted(tickers)))
+        balances = balances_yahoo(tuple(sorted(datos)))
+    except Exception:  # noqa: BLE001 - sin Yahoo se muestran los datos de la última corrida
+        datos, hora, balances = {}, None, {}
+    filas, guardados, sin_datos = [], [], []
+    for t in tickers:
+        fila = datos.get(t)
+        if fila is None and t in catalogo:
+            previo = val.leer_tecnico(ALM, catalogo[t], VERSION)
+            fila = var.calcular(previo) if previo is not None else None
+            if fila:
+                guardados.append(t)
+        if fila is None:
+            sin_datos.append(t)
+            continue
+        filas.append({"Empresa": etiqueta(catalogo[t]) if t in catalogo else t, **fila, "Próximo balance": balances.get(t)})
+    if hora is None:
+        st.warning("Yahoo no respondió. Se muestran los datos guardados en la última actualización diaria (ver columna Fecha).")
+    elif guardados:
+        st.warning(f"Yahoo no trajo {', '.join(guardados)}: se muestran sus datos guardados (ver columna Fecha).")
+    if sin_datos:
+        st.warning(f"Sin datos para {', '.join(sin_datos)}. Revisá que el ticker esté escrito como en Yahoo.")
+    if not filas:
+        return
+
+    tabla = pd.DataFrame(filas)
+    numericas = ["Precio", *var.PERIODOS, "Cierre anterior", "Volumen"]
+    tabla[numericas] = tabla[numericas].apply(pd.to_numeric, errors="coerce")
+    for c in ("Fecha", "Próximo balance"):
+        tabla[c] = pd.to_datetime(tabla[c])
+    estilo_tabla = (
+        tabla.style.map(_color_variacion, subset=var.PERIODOS)
+        .format("{:+,.2f} %", subset=var.PERIODOS, na_rep="—", decimal=",", thousands=".")
+        .format("{:,.2f}", subset=["Precio", "Cierre anterior"], na_rep="—", decimal=",", thousands=".")
+        .format("{:,.0f}", subset=["Volumen"], na_rep="—", decimal=",", thousands=".")
+        .format("{:%d/%m/%Y}", subset=["Fecha", "Próximo balance"], na_rep="—")
+    )
+    ayudas = {"1 d": "Contra el cierre anterior.", "5 d": "Últimas 5 ruedas.", "ACU": "Acumulado del año, desde el último cierre del año pasado.",
+              "Todos": "Desde el primer dato que tiene Yahoo."}
+    st.dataframe(
+        estilo_tabla, hide_index=True, width="stretch", height=38 + 35 * len(tabla),
+        column_config={
+            "Empresa": st.column_config.TextColumn(pinned=True),
+            **{p: st.column_config.NumberColumn(help=ayudas.get(p)) for p in var.PERIODOS},
+            "Fecha": st.column_config.DateColumn(format="DD/MM/YYYY", help="Día del último precio."),
+            "Próximo balance": st.column_config.DateColumn(format="DD/MM/YYYY", help="Fecha estimada por Yahoo; puede cambiar."),
+        },
+    )
+    st.caption(
+        (f"Yahoo Finance, pedido el {hora} (hora argentina). Se renueva cada 15 minutos. " if hora else "")
+        + "Variación del precio en la moneda en que cotiza, sin sumar dividendos, como en el gráfico de Yahoo. "
+        "Tocá el título de una columna para ordenar. “—” = no cotizaba todavía o no hay dato."
+    )
+    st.download_button(
+        "⬇️ Descargar tabla (CSV)", tabla.to_csv(index=False, sep=";", decimal=",", date_format="%d/%m/%Y").encode("utf-8-sig"),
+        file_name="variaciones.csv", mime="text/csv", key="dl_var",
+    )
+
+
 def lectura_de_hoy(df: pd.DataFrame, r: dict, es_accion: bool) -> list[str]:
     """Traduce los indicadores de hoy a frases simples. Cambia según la acción elegida."""
     hoy = df.index[-1]
@@ -1291,7 +1393,7 @@ st.markdown(
     {"· datos al " + pd.Timestamp(_hasta).strftime("%d/%m/%Y") if _hasta else ""}</div></div></div>''',
     unsafe_allow_html=True,
 )
-pestanias = st.tabs([*calc.CATEGORIAS.values(), "📈 Valuación y tendencia", "➕ Agregar", "⚙️ Administrar"])
+pestanias = st.tabs([*calc.CATEGORIAS.values(), "📈 Valuación y tendencia", "📊 Variaciones", "➕ Agregar", "⚙️ Administrar"])
 for tab, categoria in zip(pestanias, calc.CATEGORIAS):
     with tab:
         pestania_categoria(categoria)
@@ -1301,3 +1403,5 @@ with pestanias[-2]:
     pestania_agregar()
 with pestanias[-1]:
     pestania_administrar()
+with pestanias[len(calc.CATEGORIAS) + 1]:  # al final: pide datos a Yahoo y no tiene que demorar al resto
+    pestania_variaciones()
