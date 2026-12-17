@@ -802,6 +802,11 @@ def _color_variacion(v) -> str:
     return f"color: {VERDE if v > 0 else ROJO}; font-weight: 600"
 
 
+def _color_medias(fila: pd.Series) -> list[str]:
+    """Verde si el precio está arriba de la media, rojo si está abajo."""
+    return ["" if c == "Precio" or pd.isna(m) else f"color: {VERDE if fila['Precio'] >= m else ROJO}" for c, m in fila.items()]
+
+
 @st.fragment
 def pestania_variaciones() -> None:
     # ticker de Yahoo -> id del catálogo (para el nombre y para los datos guardados)
@@ -856,14 +861,15 @@ def pestania_variaciones() -> None:
         return
 
     tabla = pd.DataFrame(filas)
-    numericas = ["Precio", *var.PERIODOS, "Cierre anterior", "Volumen"]
+    numericas = ["Precio", *var.PERIODOS, "Media 50", "Media 200", "Cierre anterior", "Volumen"]
     tabla[numericas] = tabla[numericas].apply(pd.to_numeric, errors="coerce")
     for c in ("Fecha", "Próximo balance"):
         tabla[c] = pd.to_datetime(tabla[c])
     estilo_tabla = (
         tabla.style.map(_color_variacion, subset=var.PERIODOS)
+        .apply(_color_medias, axis=1, subset=["Precio", "Media 50", "Media 200"])
         .format("{:+,.2f} %", subset=var.PERIODOS, na_rep="—", decimal=",", thousands=".")
-        .format("{:,.2f}", subset=["Precio", "Cierre anterior"], na_rep="—", decimal=",", thousands=".")
+        .format("{:,.2f}", subset=["Precio", "Media 50", "Media 200", "Cierre anterior"], na_rep="—", decimal=",", thousands=".")
         .format("{:,.0f}", subset=["Volumen"], na_rep="—", decimal=",", thousands=".")
         .format("{:%d/%m/%Y}", subset=["Fecha", "Próximo balance"], na_rep="—")
     )
@@ -874,6 +880,8 @@ def pestania_variaciones() -> None:
         column_config={
             "Empresa": st.column_config.TextColumn(pinned=True),
             **{p: st.column_config.NumberColumn(help=ayudas.get(p)) for p in var.PERIODOS},
+            "Media 50": st.column_config.NumberColumn(help="Precio promedio de las últimas 50 ruedas. Verde: el precio está arriba; rojo: abajo."),
+            "Media 200": st.column_config.NumberColumn(help="Precio promedio de las últimas 200 ruedas (tendencia de largo plazo). Verde: el precio está arriba; rojo: abajo."),
             "Fecha": st.column_config.DateColumn(format="DD/MM/YYYY", help="Día del último precio."),
             "Próximo balance": st.column_config.DateColumn(format="DD/MM/YYYY", help="Fecha estimada por Yahoo; puede cambiar."),
         },

@@ -76,7 +76,7 @@ Desde ⚙️ Administrar → **Agregar desde Yahoo Finance** escribís tickers (
 
 ## Variaciones (como en Yahoo)
 
-Tabla de varias empresas con la variación a 1 d, 5 d, 1 m, 6 m, ACU, 1 a, 5 a y Todos, más precio, cierre
+Tabla de varias empresas con la variación a 1 d, 5 d, 1 m, 6 m, ACU, 1 a, 5 a y Todos, más precio, medias de 50 y 200 ruedas, cierre
 anterior, volumen y próximo balance. Se pide a Yahoo al abrir (se renueva cada 15 minutos) y, si no responde,
 usa `data/tecnico/`. Acepta cualquier ticker de Yahoo; **Guardar lista** la deja en `data/lista_variaciones.json`.
 

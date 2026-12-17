@@ -52,6 +52,8 @@ def calcular(df: pd.DataFrame) -> dict | None:
     return {
         "Precio": ultimo,
         **{k: None if b is None else (ultimo / b - 1) * 100 for k, b in bases.items()},
+        "Media 50": float(c.iloc[-50:].mean()) if len(c) >= 50 else None,
+        "Media 200": float(c.iloc[-200:].mean()) if len(c) >= 200 else None,
         "Cierre anterior": float(c.iloc[-2]),
         "Volumen": None if pd.isna(vol) else float(vol),
         "Fecha": hoy.date(),
