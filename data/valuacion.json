@@ -1,6 +1,6 @@
 {
   "AAPL": {
-    "trailingPE": 37.612476,
+    "trailingPE": 36.59372,
     "forwardPE": 31.945704,
     "shortName": "Apple Inc.",
     "actualizado": "2026-12-19"
@@ -48,19 +48,19 @@
     "actualizado": "2026-12-19"
   },
   "MU": {
-    "trailingPE": 7.2737684,
+    "trailingPE": 7.755795,
     "forwardPE": 3.913576,
     "shortName": "Micron Technology, Inc.",
     "actualizado": "2026-12-19"
   },
   "NU": {
-    "trailingPE": 15.95,
+    "trailingPE": 15.753087,
     "forwardPE": 12.171508,
     "shortName": "Nu Holdings Ltd.",
     "actualizado": "2026-12-19"
   },
   "NVDA": {
-    "trailingPE": 15.168635,
+    "trailingPE": 14.802936,
     "forwardPE": 8.495749,
     "shortName": "NVIDIA Corporation",
     "actualizado": "2026-12-19"
