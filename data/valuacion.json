@@ -7,7 +7,7 @@
   },
   "AMD": {
     "trailingPE": 102.79915,
-    "forwardPE": 27.272253,
+    "forwardPE": 27.32568,
     "shortName": "Advanced Micro Devices, Inc.",
     "actualizado": "2026-12-26"
   },
@@ -18,8 +18,8 @@
     "actualizado": "2026-12-26"
   },
   "ASML": {
-    "trailingPE": 33.182133,
-    "forwardPE": 21.003756,
+    "trailingPE": 33.084156,
+    "forwardPE": 20.987112,
     "shortName": "ASML Holding N.V. - New York Re",
     "actualizado": "2026-12-26"
   },
@@ -30,20 +30,20 @@
     "actualizado": "2026-12-26"
   },
   "GOOGL": {
-    "trailingPE": 15.311553,
+    "trailingPE": 15.295562,
     "forwardPE": 18.938486,
     "shortName": "Alphabet Inc.",
     "actualizado": "2026-12-26"
   },
   "META": {
     "trailingPE": 25.14125,
-    "forwardPE": 20.72362,
+    "forwardPE": 20.723978,
     "shortName": "Meta Platforms, Inc.",
     "actualizado": "2026-12-26"
   },
   "MSFT": {
     "trailingPE": 24.354385,
-    "forwardPE": 19.279236,
+    "forwardPE": 19.2601,
     "shortName": "Microsoft Corporation",
     "actualizado": "2026-12-26"
   },
@@ -66,8 +66,8 @@
     "actualizado": "2026-12-26"
   },
   "TSLA": {
-    "trailingPE": 437.24445,
-    "forwardPE": 181.76527,
+    "trailingPE": 432.43954,
+    "forwardPE": 182.15903,
     "shortName": "Tesla, Inc.",
     "actualizado": "2026-12-26"
   }
