@@ -1,25 +1,25 @@
 {
   "AAPL": {
-    "trailingPE": 37.85969,
-    "forwardPE": 32.155674,
+    "trailingPE": 37.413143,
+    "forwardPE": 31.776403,
     "shortName": "Apple Inc.",
     "actualizado": "2026-12-31"
   },
   "AMD": {
-    "trailingPE": 101.07906,
-    "forwardPE": 26.797327,
+    "trailingPE": 98.32693,
+    "forwardPE": 26.085789,
     "shortName": "Advanced Micro Devices, Inc.",
     "actualizado": "2026-12-31"
   },
   "AMZN": {
-    "trailingPE": 21.975748,
-    "forwardPE": 24.867926,
+    "trailingPE": 21.670435,
+    "forwardPE": 24.542257,
     "shortName": "Amazon.com, Inc.",
     "actualizado": "2026-12-31"
   },
   "ASML": {
-    "trailingPE": 33.653297,
-    "forwardPE": 21.348152,
+    "trailingPE": 33.070866,
+    "forwardPE": 20.978683,
     "shortName": "ASML Holding N.V. - New York Re",
     "actualizado": "2026-12-31"
   },
@@ -30,44 +30,44 @@
     "actualizado": "2026-12-31"
   },
   "GOOGL": {
-    "trailingPE": 14.728459,
-    "forwardPE": 18.236317,
+    "trailingPE": 14.552013,
+    "forwardPE": 17.99903,
     "shortName": "Alphabet Inc.",
     "actualizado": "2026-12-31"
   },
   "META": {
-    "trailingPE": 24.059708,
-    "forwardPE": 19.832462,
+    "trailingPE": 23.69652,
+    "forwardPE": 19.532745,
     "shortName": "Meta Platforms, Inc.",
     "actualizado": "2026-12-31"
   },
   "MSFT": {
-    "trailingPE": 24.121609,
-    "forwardPE": 19.076014,
+    "trailingPE": 23.675888,
+    "forwardPE": 18.68654,
     "shortName": "Microsoft Corporation",
     "actualizado": "2026-12-31"
   },
   "MU": {
-    "trailingPE": 6.2982135,
-    "forwardPE": 3.3636773,
+    "trailingPE": 6.1161823,
+    "forwardPE": 3.2664602,
     "shortName": "Micron Technology, Inc.",
     "actualizado": "2026-12-31"
   },
   "NU": {
-    "trailingPE": 16.0125,
-    "forwardPE": 12.219202,
+    "trailingPE": 15.775125,
+    "forwardPE": 12.03806,
     "shortName": "Nu Holdings Ltd.",
     "actualizado": "2026-12-31"
   },
   "NVDA": {
-    "trailingPE": 15.051762,
-    "forwardPE": 8.21303,
+    "trailingPE": 14.397959,
+    "forwardPE": 8.055284,
     "shortName": "NVIDIA Corporation",
     "actualizado": "2026-12-31"
   },
   "TSLA": {
-    "trailingPE": 425.86813,
-    "forwardPE": 179.39091,
+    "trailingPE": 427.33334,
+    "forwardPE": 177.64517,
     "shortName": "Tesla, Inc.",
     "actualizado": "2026-12-31"
   }
