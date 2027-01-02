@@ -3,72 +3,72 @@
     "trailingPE": 37.564587,
     "forwardPE": 31.905031,
     "shortName": "Apple Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "AMD": {
     "trailingPE": 99.65171,
-    "forwardPE": 26.418919,
+    "forwardPE": 26.395159,
     "shortName": "Advanced Micro Devices, Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "AMZN": {
     "trailingPE": 21.828617,
     "forwardPE": 24.701431,
     "shortName": "Amazon.com, Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "ASML": {
     "trailingPE": 33.324066,
     "forwardPE": 21.139301,
     "shortName": "ASML Holding N.V. - New York Re",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "GLD": {
     "trailingPE": null,
     "forwardPE": null,
     "shortName": "SPDR Gold Shares",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "GOOGL": {
     "trailingPE": 14.686685,
     "forwardPE": 18.184593,
     "shortName": "Alphabet Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "META": {
     "trailingPE": 23.989424,
     "forwardPE": 19.774527,
     "shortName": "Meta Platforms, Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "MSFT": {
     "trailingPE": 23.867954,
     "forwardPE": 18.875416,
     "shortName": "Microsoft Corporation",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "MU": {
     "trailingPE": 6.1341333,
     "forwardPE": 3.2688854,
     "shortName": "Micron Technology, Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "NU": {
     "trailingPE": 15.912499,
     "forwardPE": 12.142891,
     "shortName": "Nu Holdings Ltd.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "NVDA": {
     "trailingPE": 14.484426,
     "forwardPE": 8.10366,
     "shortName": "NVIDIA Corporation",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   },
   "TSLA": {
     "trailingPE": 428.56042,
     "forwardPE": 180.52501,
     "shortName": "Tesla, Inc.",
-    "actualizado": "2027-01-01"
+    "actualizado": "2027-01-02"
   }
 }
